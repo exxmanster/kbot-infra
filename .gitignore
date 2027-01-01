@@ -1,0 +1,16 @@
+# Terraform working files and state: the state holds cluster credentials and
+# the private deploy key, so it never goes to Git (gke/ keeps it in GCS).
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+.terraform.tfstate.lock.info
+
+# Real variable values (project id, etc.); only *.example files are committed
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# kubeconfig written by the kind cluster
+kind/kubeconfig
